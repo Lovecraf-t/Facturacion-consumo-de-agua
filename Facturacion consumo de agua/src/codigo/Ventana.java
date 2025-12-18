@@ -3,6 +3,7 @@ package codigo;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.text.*;
 /**
  *
  * @author jojo
@@ -48,6 +49,7 @@ public class Ventana extends JFrame {
         agregar = new JButton("Agergar");
         agregar.setBounds(30, 125, 90, 30);
         add(agregar);
+        DecimalFormat f = new DecimalFormat("#0.00;#-0.00");
         agregar.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e){
                 String tipo = campoTipo.getText();
@@ -61,7 +63,8 @@ public class Ventana extends JFrame {
                         double restante = consumo - 80;
                         pago = (restante * 0.5);
                     }
-                    area.append("\n"+campoNombre.getText() + "           "+"Pago: "+pago+"$");
+                    String linea = String.format("%-15s %-10s %s$", campoNombre.getText(), "Pago:",f.format(pago));
+                    area.append("\n"+linea);
                 }
                 if(tipo.equals("c")){
                     if(consumo<=300){
@@ -71,7 +74,8 @@ public class Ventana extends JFrame {
                         double restante2 = consumo - 300;
                         pago = (restante2 * 1.5);
                     }
-                    area.append("\n"+campoNombre.getText() + "           "+"Pago: "+pago+"$");
+                    String linea = String.format("%-15s %-10s %s$", campoNombre.getText(), "Pago:",f.format(pago));
+                    area.append("\n"+linea);
                 }
             }
         });
